@@ -1,6 +1,2 @@
 import {
 } for "test"
-
-options(
-  "is-main": false,
-)

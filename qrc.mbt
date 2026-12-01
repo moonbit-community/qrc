@@ -1,12 +1,13 @@
 // QR Code Error Correction Levels
 
 ///|
+#derive(Eq)
 pub(all) enum ErrorCorrectionLevel {
   L // ~7% correction
   M // ~15% correction
   Q // ~25% correction
   H // ~30% correction
-} derive(Eq)
+}
 
 ///|
 pub extend ErrorCorrectionLevel with Eq::{not_equal, equal}
@@ -14,12 +15,13 @@ pub extend ErrorCorrectionLevel with Eq::{not_equal, equal}
 // QR Code Data Modes
 
 ///|
+#derive(Eq)
 pub enum Mode {
   Numeric
   Alphanumeric
   Byte
   Kanji
-} derive(Eq)
+}
 
 ///|
 pub extend Mode with Eq::{not_equal, equal}
@@ -32,10 +34,11 @@ pub type Version = Int32
 // QR Code Module (pixel) state
 
 ///|
+#derive(Eq)
 pub enum Module {
   Light
   Dark
-} derive(Eq)
+}
 
 ///|
 pub extend Module with Eq::{not_equal, equal}
@@ -1024,6 +1027,7 @@ pub fn make_ec_level_h() -> ErrorCorrectionLevel {
 // QR Code Masking Patterns (8 standard patterns)
 
 ///|
+#derive(Eq)
 pub enum MaskPattern {
   Pattern0 // (i + j) % 2 == 0
   Pattern1 // i % 2 == 0
@@ -1033,7 +1037,7 @@ pub enum MaskPattern {
   Pattern5 // (i * j) % 2 + (i * j) % 3 == 0
   Pattern6 // ((i * j) % 2 + (i * j) % 3) % 2 == 0
   Pattern7 // ((i + j) % 2 + (i * j) % 3) % 2 == 0
-} derive(Eq)
+}
 
 ///|
 pub extend MaskPattern with Eq::{not_equal, equal}
